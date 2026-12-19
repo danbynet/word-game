@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
 <link id="touchIcon" rel="apple-touch-icon">
 <link id="favIcon" rel="icon">
 <style>
@@ -272,6 +273,7 @@
   input:focus,textarea:focus,select:focus{outline:none; border-color:var(--primary)}
   .hint{color:var(--muted); font-size:15px; line-height:1.5; margin:6px 0 0}
   .count{font-weight:800; margin-top:8px; font-size:15px}
+  #wTrRow[hidden]{display:none}
   .count.ok{color:var(--green-d)} .count.warn{color:var(--red-d)}
   .list-chips{display:flex; flex-wrap:wrap; gap:8px}
   .lchip{border:2px solid var(--line); background:#fff; border-radius:999px; padding:9px 15px; font-weight:700; font-size:15px}
@@ -401,6 +403,8 @@
         <textarea id="wText" dir="auto" spellcheck="false"></textarea>
         <p class="hint" id="wHint"></p>
         <div class="count" id="wCount"></div>
+        <div class="row" id="wTrRow" hidden><button class="btn ghost small" id="wTranslate"></button></div>
+        <p class="hint" id="wTrMsg" hidden></p>
         <div class="row"><button class="btn green" id="wPlay" data-i18n="play"></button></div>
         <div class="row">
           <button class="btn ghost small" id="wNew" data-i18n="newList"></button>
@@ -776,7 +780,8 @@
       heroesCount:`{n} מתוך {m} גיבורים`, allHeroes:`יש לך את כולם! 🏆`, freeWaiting:`מחכה לך תיבה חינם! 🎁`, canBox:`אפשר לפתוח תיבה! 🎁`, starsToBox:`עוד {n} ⭐ לתיבה`,
       needWords:`צריך לפחות {n} מילים ברשימה כדי לשחק. בואו נוסיף מילים!`,
       listsTitle:`📚 רשימות מילים`, listsSub:`אפשר לשמור כמה רשימות (למשל אחת לכל מבחן) ולעבור ביניהן.`, listName:`שם הרשימה`, langLearn:`שפה ללימוד`, langNative:`שפת התרגום`, wordsLabel:`המילים`,
-      wordsHint:`כל מילה בשורה נפרדת: {a}, {b}. אפשר גם טאב, = או מקף עם רווחים. השינויים נשמרים אוטומטית.`,
+      wordsHint:`כל מילה בשורה נפרדת: {a}, {b}. אפשר גם טאב, = או מקף עם רווחים. אפשר לכתוב רק מילה אחת בשורה וללחוץ על "תרגום אוטומטי". השינויים נשמרים אוטומטית.`,
+      trBtn:`🌐 תרגום אוטומטי ל-{n} מילים`, trBusy:`מתרגם... {i} מתוך {n}`, trDone:`✓ תורגמו {n} מילים. כדאי לעבור על התרגום ולתקן אם צריך.`, trFail:`{n} מילים לא תורגמו. אפשר להשלים אותן ידנית.`, trOffline:`צריך אינטרנט כדי לתרגם. המשחק עצמו עובד גם בלי.`,
       detected:`✓ זוהו {n} מילים`, badLines:`{n} שורות לא זוהו (חסר תרגום?)`, play:`יאללה לשחק 🚀`, newList:`➕ רשימה חדשה`, delList:`🗑️ מחיקת רשימה`, listDefault:`רשימה`, listN:`רשימה {n}`, delConfirm:`למחוק את הרשימה "{name}"?`,
       settings:`⚙️ הגדרות`, who:`מי משחק?`, boy:`👦 בן`, girl:`👧 בת`, kidName:`שם הילד או הילדה`, roundSize:`כמה מילים בכל סבב`, allWords:`כל המילים ברשימה`,
       voice:`הקול שמקריא את המילים`, test:`🔊 נסה`, voiceHint:`הקולות תלויים במכשיר. "אוטומטי" בוחר את הקול הנשי הברור ביותר שיש בו.`, autoVoice:`אוטומטי (מומלץ)`, noVoice:`אין במכשיר קול לשפה הזו`,
@@ -804,7 +809,8 @@
       heroesCount:`{n} of {m} heroes`, allHeroes:`You have them all! 🏆`, freeWaiting:`A free box is waiting! 🎁`, canBox:`You can open a box! 🎁`, starsToBox:`{n} more ⭐ for a box`,
       needWords:`You need at least {n} words in the list to play. Let's add some words!`,
       listsTitle:`📚 Word lists`, listsSub:`Save several lists (for example one per test) and switch between them.`, listName:`List name`, langLearn:`Language to learn`, langNative:`Translation language`, wordsLabel:`The words`,
-      wordsHint:`One word per line: {a}, {b}. A tab, = or a dash with spaces also works. Changes are saved automatically.`,
+      wordsHint:`One word per line: {a}, {b}. A tab, = or a dash with spaces also works. You can type just one word per line and tap "Auto-translate". Changes are saved automatically.`,
+      trBtn:`🌐 Auto-translate {n} words`, trBusy:`Translating... {i} of {n}`, trDone:`✓ {n} words translated. Check them and fix any that are wrong.`, trFail:`{n} words could not be translated. You can fill them in by hand.`, trOffline:`Translating needs the internet. The game itself works offline.`,
       detected:`✓ {n} words found`, badLines:`{n} lines not recognized (missing translation?)`, play:`Let's play 🚀`, newList:`➕ New list`, delList:`🗑️ Delete list`, listDefault:`List`, listN:`List {n}`, delConfirm:`Delete the list "{name}"?`,
       settings:`⚙️ Settings`, who:`Who is playing?`, boy:`👦 Boy`, girl:`👧 Girl`, kidName:`Child's name`, roundSize:`Words per round`, allWords:`All the words in the list`,
       voice:`Reading voice`, test:`🔊 Test`, voiceHint:`Voices depend on the device. "Automatic" picks the clearest female voice available.`, autoVoice:`Automatic (recommended)`, noVoice:`No voice for this language on this device`,
@@ -2225,7 +2231,83 @@
     const c = $('#wCount');
     c.textContent = t('detected', { n:ws.length }) + (bad ? ' · ' + t('badLines', { n:bad }) : '');
     c.className = 'count ' + (ws.length >= 2 && !bad ? 'ok' : 'warn');
+    if (!trBusy) { const n = untranslated(activeList()).length; $('#wTrRow').hidden = !n; $('#wTranslate').textContent = t('trBtn', { n }); }
   }
+
+  // ---------- Auto-translate: lines with a single word get the other side from a free translation service ----------
+  var trBusy = false;
+  const TR_CODE = { zh:'zh-CN' };
+  const TR_EDGE = /^[\s,，、;；=:：\-–—]+|[\s,，、;；=:：\-–—]+$/g;
+  function untranslated(list) {
+    const learn = list.learn || 'en', native = list.native || 'he';
+    const sT = scriptOf(learn), sN = scriptOf(native), out = [];
+    (list.text || '').split('\n').forEach((line, i) => {
+      if (!line.trim() || parseLine(line, learn, native)) return;
+      const word = line.replace(TR_EDGE, '').trim();
+      if (!word || /\t|[,，、;；=:：]|\s[-–—]\s/.test(word)) return;
+      let from;
+      if (sT === sN) from = learn;
+      else if (sN.test(word) && !sT.test(word)) from = native;
+      else if (sT.test(word)) from = learn;
+      else return;
+      out.push({ i, word, from, to: from === learn ? native : learn });
+    });
+    return out;
+  }
+  function cleanTr(s, to) {
+    const d = document.createElement('textarea'); d.innerHTML = s;
+    s = d.value.replace(/[֑-ׇ]/g, '').trim().replace(/[.。:：]+$/, '').trim(); // no niqqud, no trailing dot
+    if (scriptOf(to) === LATIN && /^[A-ZÀ-Þ][a-zß-ÿ'-]*( [A-ZÀ-Þ][a-zß-ÿ'-]*){0,2}$/.test(s)) s = s.toLocaleLowerCase();
+    return s;
+  }
+  // A usable answer: in the target script, not just the word echoed back, no dictionary notes in brackets.
+  function goodTr(s, word, from, to) {
+    if (!s || /[()\[\]]|MYMEMORY|QUERY LENGTH|INVALID/i.test(s)) return false;
+    if (s.toLocaleLowerCase() === word.toLocaleLowerCase()) return false;
+    const sT = scriptOf(to), sF = scriptOf(from);
+    return sT.test(s) && (sT === sF || !sF.test(s));
+  }
+  async function getJson(url, ms) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
+    try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+    finally { clearTimeout(timer); }
+  }
+  // Google's free endpoint gives the best single-word answers; MyMemory is the fallback.
+  async function translateWord(word, from, to) {
+    const q = encodeURIComponent(word), f = TR_CODE[from] || from, tt = TR_CODE[to] || to;
+    try {
+      const j = await getJson('https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=' + f + '&tl=' + tt + '&q=' + q, 6000);
+      const s = cleanTr((j[0] || []).map(x => x[0]).join(''), to);
+      if (goodTr(s, word, from, to)) return s;
+    } catch (e) {}
+    const r = await getJson('https://api.mymemory.translated.net/get?q=' + q + '&langpair=' + f + '|' + tt, 10000);
+    if (!r || r.responseStatus != 200) return null;
+    const cands = (r.matches || []).map(m => ({ s: cleanTr(String(m.translation || ''), to), q: +m.quality || 0, m: +m.match || 0 }));
+    if (r.responseData) cands.push({ s: cleanTr(String(r.responseData.translatedText || ''), to), q: -1, m: 0 });
+    const best = cands.filter(c => goodTr(c.s, word, from, to)).sort((a, b) => b.q - a.q || b.m - a.m)[0];
+    return best ? best.s : null;
+  }
+  $('#wTranslate').onclick = async () => {
+    const list = activeList(), todo = untranslated(list), msg = $('#wTrMsg'), btn = $('#wTranslate'), ta = $('#wText');
+    if (!todo.length || trBusy) return;
+    msg.hidden = false;
+    if (!navigator.onLine) { msg.textContent = t('trOffline'); return; }
+    trBusy = true; btn.disabled = true; ta.readOnly = true;
+    const lines = (list.text || '').split('\n'), learn = list.learn || 'en';
+    let ok = 0, fail = 0, offline = false;
+    for (let k = 0; k < todo.length; k++) {
+      const { i, word, from, to } = todo[k];
+      btn.textContent = t('trBusy', { i: k + 1, n: todo.length });
+      let tr = null;
+      try { tr = await translateWord(word, from, to); } catch (e) { if (!navigator.onLine) offline = true; }
+      if (tr) { lines[i] = from === learn ? word + ', ' + tr : tr + ', ' + word; ok++; } else fail++;
+      if (offline) break;
+    }
+    list.text = lines.join('\n'); ta.value = list.text; save();
+    trBusy = false; btn.disabled = false; ta.readOnly = false;
+    msg.textContent = offline ? t('trOffline') : [ok ? t('trDone', { n: ok }) : '', fail ? t('trFail', { n: fail }) : ''].filter(Boolean).join(' ');
+    updateCount();
+  };
   $('#wText').oninput = e => { activeList().text = e.target.value; save(); updateCount(); };
   $('#wName').oninput = e => {
     activeList().name = e.target.value; save();
@@ -2316,6 +2398,9 @@
   applyI18n();
   refreshHome();
 })();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
